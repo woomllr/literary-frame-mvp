@@ -124,3 +124,18 @@ button:active{transform:scale(.975)}
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:760px){.cover-portrait{animation-duration:28s}.motion-reveal{transform:translateY(22px);filter:none}.cover-copy{animation:copy-arrive-mobile 1s .12s var(--motion-slow) both}@keyframes copy-arrive-mobile{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-reveal{opacity:1;transform:none;filter:none}}
+
+
+/* REFINED COVER — QUIET CINEMATIC FRAMING */
+.cover-story{height:min(700px,calc(100vh - 110px));min-height:540px}
+.cover-portrait{object-position:center 52%;filter:brightness(.72) saturate(.72) contrast(.94);animation:cover-breath 34s ease-in-out infinite alternate}
+@keyframes cover-breath{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.045) translate3d(-.35%,.25%,0)}}
+.cover-shade{background:linear-gradient(90deg,rgba(8,8,7,.88) 0%,rgba(8,8,7,.68) 38%,rgba(8,8,7,.22) 76%,rgba(8,8,7,.12) 100%),linear-gradient(0deg,rgba(8,8,7,.62),transparent 48%)}
+.cover-story:hover .cover-shade{opacity:1}
+.cover-copy{max-width:610px}
+.cover-copy h1{text-shadow:0 3px 24px #0008}
+.editorial-tile:hover{transform:translateY(-3px);filter:saturate(1.04)}
+.work-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0006}
+.movie-card:hover .movie-poster,.detail-art:hover{transform:none}
+@media(max-width:760px){.cover-story{height:690px;min-height:0}.cover-portrait{object-position:center center;animation-duration:42s}}
+@media(prefers-reduced-motion:reduce){.cover-portrait{animation:none}}
