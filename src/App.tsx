@@ -44,6 +44,7 @@ const tags=(s:string)=>s.split(/[,，、]/).map(x=>x.trim()).filter(Boolean)
 const download=(name:string,content:string,type='application/json')=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function App(){
  const [db,setDb]=useState<DB>(readDB),[page,setPage]=useState('home'),[query,setQuery]=useState(''),[modal,setModal]=useState(''),[editing,setEditing]=useState<any>(null),[mobile,setMobile]=useState(false),[notice,setNotice]=useState('')
+ const [selectedWork,setSelectedWork]=useState<{type:'novel'|'movie';id:string}|null>(null)
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(db))},[db])
 
  useEffect(()=>{
@@ -61,7 +62,6 @@ function App(){
 
  const notify=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(''),2600)}
  const [covers,setCovers]=useState<Record<string,number>>({})
- const [selectedWork,setSelectedWork]=useState<{type:'novel'|'movie';id:string}|null>(null)
  useEffect(()=>{
   let alive=true
   const titles=db.novels.map(n=>n.title)
