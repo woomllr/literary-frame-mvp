@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Aperture, Archive, BookOpen, Clapperboard, Compass, Film, FolderHeart, FlaskConical, Plus, Search, Settings2, Sparkles, Trash2, X, ExternalLink, Link2, Quote, Clock3, Tag, Download, Upload, WandSparkles, Menu } from 'lucide-react'
+import { Aperture, Archive, BookOpen, Check, Clapperboard, Compass, Film, FolderHeart, FlaskConical, Plus, Search, Settings2, Sparkles, Trash2, X, ExternalLink, Link2, Quote, Clock3, Tag, Download, Upload, WandSparkles, Menu } from 'lucide-react'
 
 type Novel = { id:string; title:string; author:string; year:string; description:string; tags:string[]; coverId?:number }
 type Movie = { id:string; title:string; director:string; year:string; description:string; source:string; rights:string; tags:string[] }
