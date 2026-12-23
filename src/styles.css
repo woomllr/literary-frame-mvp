@@ -70,3 +70,57 @@
 /* IMMERSIVE WORK DETAIL SPREADS */
 .back-link{border:0;background:none;color:#bca77f;font:11px var(--mono);padding:15px 0 25px;cursor:pointer}.detail-spread{display:grid;grid-template-columns:minmax(280px,.85fr) 1.15fr;gap:clamp(28px,5vw,76px);align-items:center;padding:15px 0 64px;border-bottom:1px solid #373329}.detail-art{height:540px;max-height:65vh;min-height:390px;overflow:hidden;background:#242018;border:1px solid #50432f;box-shadow:0 24px 65px #0008}.detail-art>img{width:100%;height:100%;object-fit:cover}.detail-art .cover-placeholder{height:100%}.detail-copy{padding:30px 0}.detail-copy h1{font:500 clamp(38px,5vw,64px)/1.35 var(--serif);color:#eee5d7;margin:25px 0 12px}.detail-byline{font:12px var(--mono);color:#c3a678;letter-spacing:.6px}.detail-copy>p{font:14px/2.2 var(--serif);color:#bdb5a7;margin:28px 0}.detail-actions{display:flex;align-items:center;gap:22px;margin-top:30px}.detail-section{padding:44px 0 12px}.detail-section .section-head h2{font-size:27px}.detail-empty{border:1px solid #373329;padding:24px;color:#9f9788;font:13px/1.9 var(--serif)}.movie-detail-art{background:radial-gradient(circle at 50% 30%,#5b5040,#171613 70%);display:grid;place-items:center}.movie-detail-art .poster-frame{width:100%;height:100%;padding:38px}.movie-detail-art .poster-frame strong{font-size:clamp(28px,3.2vw,44px)}.novel-detail-art{padding:0}.novel-detail-art .cover-placeholder strong{font-size:clamp(27px,3vw,40px)}.novel-detail-art .cover-placeholder svg{margin:38px 0}.novel-cover,.movie-poster{cursor:pointer}.novel-cover:focus-visible,.movie-poster:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:760px){.detail-spread{grid-template-columns:1fr;gap:25px;padding-bottom:38px}.detail-art{height:430px;max-height:none;min-height:0;width:min(100%,420px);margin:0 auto}.detail-copy{padding:5px 0}.detail-copy h1{font-size:39px;margin:17px 0 10px}.detail-copy>p{margin:18px 0}.detail-section{padding-top:32px}.detail-actions{flex-wrap:wrap}}
+
+
+/* CINEMATIC MOTION SYSTEM — APPLE-LIKE INTERACTION + FILM LANGUAGE */
+:root{--motion-ease:cubic-bezier(.22,.68,0,1);--motion-slow:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+button,a,.work-card,.detail-art,.novel-cover,.movie-poster,.editorial-tile{ -webkit-tap-highlight-color:transparent }
+button{transition:color .28s var(--motion-ease),background-color .28s var(--motion-ease),border-color .28s var(--motion-ease),box-shadow .35s var(--motion-ease),transform .35s var(--motion-ease)}
+button:active{transform:scale(.975)}
+.primary-btn{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 3px 14px #0002}
+.primary-btn:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 15%,#fff7 48%,transparent 78%);transform:translateX(-130%);transition:transform .75s var(--motion-slow)}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 9px 26px #b18d5733}
+.primary-btn:hover:before{transform:translateX(130%)}
+.text-btn,.cover-link,.edit-link,.card-bottom button,.back-link{transition:color .25s ease,letter-spacing .3s ease,transform .3s var(--motion-ease)}
+.text-btn:hover,.cover-link:hover,.edit-link:hover,.card-bottom button:hover{letter-spacing:.35px;transform:translateX(2px)}
+.icon-btn{transition:color .25s ease,background .25s ease,transform .25s var(--motion-ease)}
+.icon-btn:hover{transform:translateY(-2px)}
+.nav-item{transition:background .35s ease,color .35s ease,box-shadow .35s ease,transform .35s var(--motion-ease)}
+.nav-item:hover{transform:translateX(3px)}
+.content.page-arrive{animation:page-arrive .85s var(--motion-slow) both}
+@keyframes page-arrive{from{opacity:0;transform:translateY(13px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.motion-reveal{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity .9s var(--motion-slow),transform .9s var(--motion-slow),filter .9s var(--motion-slow);will-change:opacity,transform}
+.motion-reveal.motion-visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.cards-grid .work-card:nth-child(3n+2),.editorial-grid .editorial-tile:nth-child(3n+2){transition-delay:.08s}
+.cards-grid .work-card:nth-child(3n),.editorial-grid .editorial-tile:nth-child(3n){transition-delay:.16s}
+.cover-story{isolation:isolate}
+.cover-portrait{animation:cover-drift 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes cover-drift{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.105) translate3d(-1.2%,.6%,0)}}
+.cover-shade{transition:opacity 1s ease}
+.cover-story:hover .cover-shade{opacity:.88}
+.cover-copy{animation:copy-arrive 1.1s .12s var(--motion-slow) both}
+@keyframes copy-arrive{from{opacity:0;transform:translateY(calc(-42% + 24px));filter:blur(6px)}to{opacity:1;transform:translateY(-42%);filter:blur(0)}}
+.editorial-tile{transform:translateZ(0);background-size:cover;transition:transform .7s var(--motion-slow),border-color .5s ease,filter .7s ease}
+.editorial-tile:hover{transform:translateY(-7px) scale(1.012);filter:saturate(1.12)}
+.work-card{transition:transform .55s var(--motion-slow),border-color .45s ease,box-shadow .55s ease}
+.work-card:hover{transform:translateY(-7px) scale(1.008);box-shadow:0 22px 48px #0008}
+.novel-cover img,.detail-art>img{transition:transform 1.2s var(--motion-slow),filter .8s ease}
+.work-card:hover .novel-cover img,.detail-art:hover>img{transform:scale(1.055);filter:saturate(1.08)}
+.movie-poster,.detail-art{transition:transform .65s var(--motion-slow),box-shadow .65s ease,border-color .45s ease}
+.movie-card:hover .movie-poster,.detail-art:hover{transform:translateY(-3px);border-color:#9a7b4d;box-shadow:0 30px 75px #0009}
+.detail-copy h1{animation:detail-title .9s .1s var(--motion-slow) both}
+@keyframes detail-title{from{opacity:0;transform:translateY(18px);letter-spacing:5px}to{opacity:1;transform:translateY(0);letter-spacing:0}}
+.section-head h2{transition:color .35s ease}
+.section-head:hover h2{color:#f0d7ad}
+.scene-row,.connection-row{transition:background .35s ease,padding .35s var(--motion-ease)}
+.scene-row:hover{background:#ffffff06;padding-left:10px;padding-right:10px}
+.connection-row:hover{background:#ffffff06}
+.modal-backdrop{animation:veil-in .25s ease both;backdrop-filter:blur(5px)}
+.modal{animation:modal-in .45s var(--motion-slow) both}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+@keyframes modal-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast{animation:toast-in .35s var(--motion-slow) both}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:760px){.cover-portrait{animation-duration:28s}.motion-reveal{transform:translateY(22px);filter:none}.cover-copy{animation:copy-arrive-mobile 1s .12s var(--motion-slow) both}@keyframes copy-arrive-mobile{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-reveal{opacity:1;transform:none;filter:none}}
