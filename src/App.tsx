@@ -45,6 +45,20 @@ const download=(name:string,content:string,type='application/json')=>{const a=do
 function App(){
  const [db,setDb]=useState<DB>(readDB),[page,setPage]=useState('home'),[query,setQuery]=useState(''),[modal,setModal]=useState(''),[editing,setEditing]=useState<any>(null),[mobile,setMobile]=useState(false),[notice,setNotice]=useState('')
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(db))},[db])
+
+ useEffect(()=>{
+  const nodes=Array.from(document.querySelectorAll<HTMLElement>('.content > section, .content > .page-head, .content .work-card, .content .quote-card, .content .link-card, .content .project-card, .content .detail-section, .content .detail-spread, .content .lab-panel, .content .stats, .content .editorial-tile'))
+  if(!nodes.length)return
+  if(!('IntersectionObserver' in window)){nodes.forEach(node=>node.classList.add('motion-visible'));return}
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('motion-visible');observer.unobserve(entry.target)}
+   })
+  },{threshold:0.12,rootMargin:'0px 0px -36px 0px'})
+  nodes.forEach(node=>{node.classList.add('motion-reveal');observer.observe(node)})
+  return ()=>observer.disconnect()
+ },[page,selectedWork?.id])
+
  const notify=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(''),2600)}
  const [covers,setCovers]=useState<Record<string,number>>({})
  const [selectedWork,setSelectedWork]=useState<{type:'novel'|'movie';id:string}|null>(null)
@@ -98,7 +112,7 @@ function App(){
   </aside>
   <main className="main">
    <header className="topbar"><button className="mobile-menu icon-btn" onClick={()=>setMobile(!mobile)}><Menu size={18}/></button><div className="crumb">WORKSPACE <span>/</span> {nav.find(x=>x[0]===page)?.[1].toUpperCase()}</div><div className="top-actions"><div className="searchbox"><Search size={15}/><input placeholder="搜索作品、片段、标签…" value={query} onChange={e=>setQuery(e.target.value)}/><kbd>⌘ K</kbd></div><button className="icon-btn" title="导出备份" onClick={exportDB}><Download size={17}/></button><label className="icon-btn upload-btn" title="导入备份"><Upload size={17}/><input type="file" accept="application/json" onChange={e=>e.target.files?.[0]&&importDB(e.target.files[0])}/></label></div></header>
-   <div className="content">
+   <div className={`content page-arrive page-${page}`} key={`${page}-${selectedWork?.type||"list"}-${selectedWork?.id||"none"}`}>
     {page==='home'&&<><section className="cover-story">
      <img className="cover-portrait" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1800&q=90" alt="人物肖像专题视觉" />
      <div className="cover-shade"/>
