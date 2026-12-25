@@ -5,7 +5,7 @@ import type { DB } from './App'
 
 const sections = [
   ['home', 'Journal'], ['novels', 'Literature'], ['movies', 'Cinema'],
-  ['links', 'Connections'], ['lab', 'Studio'], ['archive', 'Projects'],
+  ['links', 'Reading Room'], ['lab', 'Studio'], ['archive', 'Projects'],
 ] as const
 
 export type Page = typeof sections[number][0]
@@ -29,6 +29,16 @@ const image = (art: Art) => './stills/' + art + '.webp'
 const number = (n: number) => String(n).padStart(2, '0')
 
 const stories = [
+  {
+    art: 'shore', companion: 'zone', headline: 'The', italic: 'Stranger',
+    credit: 'Albert Camus', year: '1942', place: 'Algiers',
+    title: '当法庭开始审判眼泪',
+    paragraphs: [
+      '讲《局外人》，我想先把镜头停在守灵室里。默尔索接过一杯咖啡。这个小动作，后来会在法庭上被重新讲述，像一件证物。',
+      '把画面切回海滩。此时最该被记住的，是那个倒下的人。可越往后读，大家谈论默尔索母亲的时间越长，留给死者的位置越小。',
+      '如果由你来剪最后一分钟，会让谁留在画面中央？',
+    ],
+  },
   {
     art: 'longing', companion: 'letter', headline: 'In the Mood', italic: 'for Love',
     credit: 'Wong Kar-wai', year: '2000', place: 'Hong Kong',
@@ -274,16 +284,18 @@ export function Journal({ db, go, read, index, setIndex, ...props }: JournalProp
       <div className={'issue-art issue-' + story.art}>
         {stories.map(s => <img key={s.art} src={image(s.art)} alt="" className={'art-' + s.art + (story === s ? ' is-current' : '')}/>)}
       </div>
+      {story.art === 'shore' && !matchMedia('(prefers-reduced-motion: reduce)').matches && <video className="cover-film" src="./prologues/shore.mp4" muted loop autoPlay playsInline aria-hidden="true"/>}
+      <div className="cover-mast" aria-hidden="true">LITERARY FRAME</div>
       <div className="issue-body">
         <div aria-live="polite" aria-atomic="true">
           <div key={story.art} className="issue-copy">
-            <div className="issue-label">Cover Story <span>/</span> Issue 01</div>
+            <div className="issue-label">Cover Story <span>/</span> {story.credit}</div>
             <h1>{story.headline}{story.italic && <em> {story.italic}</em>}</h1>
-            <div className="issue-credit">{story.credit}<i/>{story.year}<i/>{story.place}</div>
+            <div className="issue-credit">{story.title}<i/>{story.year}</div>
           </div>
         </div>
         <div className="issue-actions">
-          <button className="read-story" onClick={() => read(story)}>Read story <ArrowUpRight strokeWidth={1.7} size={19}/></button>
+          <button className="read-story" onClick={() => {const book=story.art==="shore" && lookup(db,"shore");if(book)go("novels",book.id);else read(story)}}>进入本期专题 <ArrowUpRight strokeWidth={1.7} size={19}/></button>
           <BookmarkButton story={story} {...props}/>
         </div>
       </div>
