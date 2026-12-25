@@ -1,0 +1,374 @@
+:root {
+  --display: "Instrument Serif", "Times New Roman", serif;
+  --sans: "DM Sans Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: Georgia, "Songti SC", "SimSun", serif;
+  --mono: "SFMono-Regular", Consolas, monospace;
+  --edge: max(5.3vw, (100vw - 1640px) / 2);
+  --mast: clamp(76px, 9vh, 96px);
+  --ivory: #faf7ef;
+  --scarlet: #eb4937;
+  --night: #0e0e0e;
+  font-family: var(--sans);
+}
+html, body, #root { background: var(--night); color: var(--ivory) }
+.main { margin-left: 0 }
+.content { width: 100%; max-width: 1600px; padding: calc(var(--mast) + 24px) 5.3vw 80px }
+.content.page-home { max-width: none; padding: 0 }
+:where(.masthead,.issue,.picks,.sheet) button { padding: 0; color: inherit; background: none; border: 0 }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px }
+.masthead {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  height: var(--mast); padding: 0 var(--edge);
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 30px; align-items: center;
+  background: #0e0e0ef7; border-bottom: 1px solid #ffffff24;
+  transition: background .35s;
+}
+.masthead.over-cover { background: linear-gradient(180deg, #0004, transparent) }
+.mast-logo {
+  justify-self: start; font: 400 36px/1 var(--display);
+  letter-spacing: -.035em; white-space: nowrap;
+}
+.mast-logo span { color: var(--scarlet) }
+.masthead nav, .mast-actions { display: flex; align-items: center }
+.masthead nav { gap: clamp(20px, 2.4vw, 46px); height: 100% }
+.masthead nav button {
+  position: relative; font-size: 14px; font-weight: 500; color: #ffffffc7; height: 100%;
+}
+.masthead nav button:is([aria-current],:hover) { color: white }
+.masthead nav button::after, .picks-heading button::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
+  background: var(--scarlet); transform: scaleX(0); transition: transform .35s var(--motion-slow);
+}
+.masthead nav button:is([aria-current],:hover)::after,
+.picks-heading button:is([aria-pressed=true],:hover)::after { transform: scaleX(1) }
+.mast-actions { justify-self: end; gap: 9px; margin-right: -9px }
+.mast-actions button { width: 38px; height: 42px; display: grid; place-items: center }
+.mast-actions svg { width: 21px; height: 21px; stroke-width: 1.65 }
+.mast-actions .mast-menu { position: relative; margin-left: 22px }
+.mast-menu::before { content: ""; position: absolute; left: -16px; height: 19px; width: 1px; background: #ffffff59 }
+.mast-menu svg { width: 24px; height: 24px }
+.mast-actions button:hover { transform: translateY(-2px); color: #ffa58f }
+
+/* Full-bleed cover with a stable type area and manually controlled cuts. */
+.issue {
+  position: relative; isolation: isolate; background: #1a1111;
+  display: flex; flex-direction: column;
+  min-height: clamp(635px, 81svh, 1000px); padding: var(--mast) var(--edge) clamp(28px, 4.5vh, 64px);
+}
+.issue-art, .issue-art::after, .issue-art img { position: absolute; inset: 0; width: 100%; height: 100% }
+.issue-art { z-index: -1; overflow: hidden }
+.issue-art img {
+  object-fit: cover; object-position: 57% 41%; opacity: 0;
+  transition: opacity .75s ease, transform 1.35s var(--motion-slow);
+  transform: scale(1.045);
+}
+.issue-art .is-current { opacity: 1; transform: scale(1) }
+.issue-art::after {
+  content: "";
+  background: linear-gradient(180deg, #060504a8, transparent 23%, transparent 61%, #080606ab),
+    linear-gradient(90deg, #07050582, #07050527 43%, transparent 69%);
+}
+.issue-art .art-summer { filter: brightness(.8) }
+.issue-body { flex: 1; display: grid; align-content: center; justify-items: start; padding: 55px 0 48px }
+.issue-label, .pick small, .sheet small {
+  font: 600 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .18em;
+}
+.issue-label { display: flex; align-items: center; gap: 15px }
+.issue-label::before { content: ""; width: 38px; height: 2px; background: var(--scarlet); flex-shrink: 0 }
+.issue-label span { color: #d5ccbf9c; font-weight: 400 }
+.issue-copy { animation: ink-in .65s var(--motion-slow) both }
+@keyframes ink-in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
+.issue h1 {
+  margin: clamp(22px, 3.4vh, 35px) 0 clamp(22px, 3.5vh, 38px) -.026em;
+  font: 400 clamp(88px, min(9.25vw, 14.9svh), 176px)/.89 var(--display);
+  letter-spacing: -.038em;
+}
+.issue h1 em { display: block; font-weight: 400; letter-spacing: -.036em }
+.issue-credit { display: flex; align-items: center; gap: 15px; color: #eeeae4; font-size: 15px; font-weight: 400; letter-spacing: .01em }
+.issue-credit i { width: 3px; height: 3px; border-radius: 50%; background: #ffffffa1 }
+.issue-actions { margin-top: clamp(26px, 4vh, 42px); display: flex; gap: 13px; align-items: center }
+.read-story, .round-action {
+  display: inline-flex; justify-content: center; align-items: center;
+  height: 48px; border-radius: 50px;
+}
+.read-story { background: var(--ivory); color: #151515; font-weight: 600; font-size: 14px; padding: 0 24px; gap: 18px }
+.read-story svg, .round-action svg, .pick-name svg { transition: transform .38s var(--motion-slow) }
+.read-story:hover svg, .pick:hover svg { transform: translate(3px,-3px) }
+.read-story:hover { background: #fff; transform: translateY(-2px) }
+.round-action { width: 48px; border: 1px solid #fff7; background: #12100f1c; flex-shrink: 0 }
+.round-action:hover, .round-action[aria-pressed=true] { background: var(--ivory); color: #141414; border-color: var(--ivory) }
+.issue-foot, .issue-controls, .issue-strip { display: flex; align-items: center }
+.issue-foot { justify-content: space-between }
+.issue-controls { gap: 10px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums }
+.issue-controls button { width: 42px; height: 42px }
+.issue-controls button:hover svg { transform: translateX(-2px) }
+.issue-controls button + button:hover svg { transform: translateX(2px) }
+.issue-controls span:first-of-type { margin-left: 18px }
+.issue-controls span:last-child { opacity: .65 }
+.issue-track { width: clamp(80px, 8vw, 145px); height: 2px; background: #ffffff47; margin: 0 3px }
+.issue-track i { display: block; height: 100%; background: var(--scarlet); transition: width .65s var(--motion-slow) }
+.issue-strip { gap: 12px }
+.issue-strip button {
+  width: clamp(80px, 7.5vw, 136px); aspect-ratio: 1.75;
+  opacity: .64; transition: opacity .4s, transform .35s;
+}
+.issue-strip img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 69% center }
+.issue-strip button[aria-pressed=true] { outline: 1.5px solid var(--ivory); outline-offset: 3px; opacity: 1 }
+.issue-strip button:hover { opacity: 1; transform: translateY(-3px) }
+
+/* The images share a baseline but have different widths. */
+.picks, .journal-rest { padding: 0 var(--edge) }
+.picks { padding-top: clamp(34px, 5.3vh, 70px) }
+.picks-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px }
+.picks-heading h2, .journal-rest .section-head h2, .sheet .index-panel h2 {
+  margin: 0; color: var(--ivory); font: 400 clamp(40px, 3.6vw, 62px)/1.1 var(--display); letter-spacing: -.025em;
+}
+.picks-heading div { display: flex; gap: 27px }
+.picks-heading button { position: relative; padding: 9px 0; font-size: 14px; color: #aaa7a4 }
+.picks-heading button:is([aria-pressed=true],:hover) { color: var(--ivory) }
+.picks-grid { display: grid; grid-template-columns: 1.45fr .86fr 1fr; gap: clamp(18px, 1.8vw, 32px) }
+.pick { text-align: left; min-width: 0; align-self: start; animation: ink-in .5s var(--motion-slow) both }
+.pick-photo { display: block; height: clamp(190px, 21vw, 380px); overflow: hidden }
+.pick img { width: 100%; height: 100%; object-fit: cover; transition: transform .95s var(--motion-slow) }
+.pick:hover img { transform: scale(1.06) }
+.pick small { display: block; color: #b5afaa; font-size: 10px; margin: 21px 0 9px }
+.pick-name { display: flex; align-items: center; justify-content: space-between; gap: 14px; font: 400 clamp(27px, 2.65vw, 48px)/1.07 var(--display) }
+.pick-name svg { flex-shrink: 0 }
+.journal-rest .section { padding-top: 54px; margin-top: 54px; border-top: 1px solid #ffffff29 }
+.journal-rest .section-head h2 { font-size: clamp(35px, 3vw, 48px) }
+.journal-rest .theme-card { background: #171717; border: 0; border-top: 1px solid #ffffff55; min-height: 155px }
+.journal-rest .theme-card:hover { border-color: var(--scarlet) }
+.journal-rest .theme-card span, .journal-rest .theme-card i { color: var(--ivory); font: 500 12px var(--sans) }
+.journal-rest .theme-card small, .journal-rest .connection-main span { font: 13px/1.6 var(--sans); letter-spacing: 0; color: #bcb7ae }
+.journal-rest .connection-main b { font-size: 15px }
+.journal-rest .stats { grid-template-columns: repeat(6, 1fr); margin: 64px 0 }
+.journal-rest .stat-num { color: var(--ivory); font-family: var(--display) }
+.journal-rest .stat-label { color: #bcb7ae }
+.footer { padding: 24px var(--edge); color: #aaa7a4; font: 500 10px/1.4 var(--sans) }
+
+/* Reader, search, saved stories and archive utilities */
+body:has(.sheet[open]) { overflow: hidden }
+.sheet {
+  background: #171716; color: var(--ivory); border: 1px solid #ffffff26;
+  padding: 0; width: min(700px, 92vw); max-height: 90svh; overscroll-behavior: contain;
+  scrollbar-color: #78756e transparent; scrollbar-width: thin;
+}
+.sheet[open] { animation: ink-in .32s var(--motion-slow) both }
+.sheet::backdrop { background: #070707be; backdrop-filter: blur(10px) }
+.sheet-inner { position: relative }
+.sheet .dismiss {
+  position: sticky; top: 14px; float: right; z-index: 1; margin: 14px 14px -60px 0;
+  background: #111d; color: white; height: 40px; width: 40px;
+}
+.sheet .dismiss:hover { background: #444 }
+.story-reader > img { width: 100%; display: block; aspect-ratio: 2.5; object-fit: cover }
+.reader-body, .index-panel { padding: clamp(24px, 4vw, 48px) }
+.reader-line { display: flex; align-items: center; justify-content: space-between; gap: 15px }
+.reader-body h2 { font: 500 clamp(25px, 3vw, 35px)/1.35 var(--serif) }
+.reader-body p { font: 17px/1.98 var(--serif); color: #e7e3de; margin: 0 0 1em }
+.reader-works { margin: 36px 0 18px }
+.sheet small { display: block; letter-spacing: .1em; font: 500 10px/1.6 var(--sans); color: #c4beb6 }
+.index-panel nav { display: grid; padding: 22px 0 }
+.index-panel nav button { text-align: left; font: 28px var(--display); padding: 7px 0 }
+.index-panel nav button[aria-current], .index-panel nav button:hover { color: #f8796a }
+.index-panel p { font-size: 16px; line-height: 1.6; color: #ccc7c0 }
+.index-row {
+  padding: 16px 0; border-top: 1px solid #fff2; text-align: left;
+  display: flex; gap: 18px; align-items: center; width: 100%; font: 500 17px/1.4 var(--sans);
+  overflow-wrap: anywhere;
+}
+.index-row svg { flex-shrink: 0; width: 18px }
+.index-row svg:last-child { margin-left: auto }
+.index-row img { width: 23%; aspect-ratio: 1.85; object-fit: cover; object-position: 70% center }
+.index-row:hover { color: #fa9686 }
+.index-panel > div > small { margin: 0 0 12px }
+.sheet .index-panel h2 { margin-bottom: 22px }
+.index-panel input, .shelf-filter {
+  width: 100%; background: transparent; padding: 12px 0; border: 0; border-bottom: 1px solid #ffffff48;
+  font: 400 17px var(--sans); color: var(--ivory); margin-bottom: 24px; color-scheme: dark;
+}
+.shelf-filter { display: flex; align-items: center; gap: 12px; font-size: 15px }
+.shelf-filter input { flex: 1; min-width: 0; background: transparent; color: inherit; border: 0; padding: 4px }
+.shelf-filter input::placeholder, .index-panel input::placeholder { color: #b0aea8 }
+.shelf-filter:focus-within { border-color: var(--scarlet) }
+
+/* Content sets the height of each spread. */
+.editorial-collection-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px;
+}
+.editorial-collection-grid .work-card {
+  padding: 0; display: flex; flex-direction: column; background: #141413;
+  min-width: 0; overflow-wrap: anywhere; grid-column: span 4;
+}
+.editorial-collection-grid .work-card:nth-child(7n+1),
+.editorial-collection-grid .work-card:nth-child(7n+7) { grid-column: span 7 }
+.editorial-collection-grid .work-card:nth-child(7n+2),
+.editorial-collection-grid .work-card:nth-child(7n+6) { grid-column: span 5 }
+.editorial-collection-grid .work-card:only-child { grid-column: span 8 }
+.work-card > .shelf-art {
+  position: relative; display: block; border: 0; background: #1b1916; padding: 0; order: -1;
+  width: 100%; height: clamp(215px, 19vw, 330px); overflow: hidden;
+}
+.work-card:is(:nth-child(7n+1), :nth-child(7n+2), :nth-child(7n+6), :nth-child(7n+7)) .shelf-art {
+  height: clamp(260px, 27vw, 450px);
+}
+.shelf-art:focus-visible { outline-offset: -4px; outline-color: var(--ivory) }
+.shelf-art img, .detail-art img.work-art, .detail-art img.edition-cover {
+  display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .95s var(--motion-slow);
+}
+.shelf-art:hover img { transform: scale(1.045) }
+.shelf-art img.edition-cover, .detail-art img.edition-cover { object-fit: contain }
+.shelf-art .art-longing, .detail-art img.art-longing, .shelf-art .art-zone, .detail-art img.art-zone { object-position: 70% center }
+.detail-art { display: block; position: relative }
+.detail-art img { position: absolute; inset: 0 }
+.type-poster {
+  width: 100%; height: 100%; padding: 24px; color: var(--cover-ink); background: var(--cover-paper);
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left; position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+}
+.palette-0 { --cover-paper: #7b251e; --cover-ink: #ffe0b2 }
+.palette-1 { --cover-paper: #e2d0aa; --cover-ink: #30281e }
+.palette-2 { --cover-paper: #19323c; --cover-ink: #d8e1d2 }
+.palette-3 { --cover-paper: #c5b796; --cover-ink: #551e13 }
+.palette-4 { --cover-paper: #232928; --cover-ink: #ffcb6e }
+.palette-5 { --cover-paper: #29222d; --cover-ink: #dabfc3 }
+.type-poster::before {
+  content: ""; position: absolute; width: 78%; aspect-ratio: 1; right: -17%; top: -15%; z-index: -1;
+  border-radius: 50%; opacity: .22; background: repeating-radial-gradient(transparent 0 5px, currentColor 6px 7px);
+}
+.type-poster:is(.palette-1,.palette-3,.palette-5)::before {
+  top: 32%; right: -12%; transform: rotate(-33deg); border-radius: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, currentColor 10px 12px);
+}
+.type-poster small, .type-poster span { font: 500 12px var(--sans); text-transform: uppercase; letter-spacing: .17em }
+.type-poster small { font: 27px/1 var(--display); text-transform: none; letter-spacing: -.02em }
+.type-poster strong { font: 500 clamp(24px, 10cqw, 62px)/1.25 var(--serif); overflow-wrap: anywhere }
+.editorial-collection-grid .card-top { padding: 18px 20px 0; gap: 12px; justify-content: flex-start }
+.editorial-collection-grid .card-kind { font-size: 10px; margin-right: auto }
+.editorial-collection-grid .more-btn { font-size: 11px; margin-right: 28px }
+.editorial-collection-grid .delete-corner { position: static; align-self: end; order: 1; display: flex; margin: -34px 12px 12px 0; padding: 4px; opacity: 1; color: #bbb2a1 }
+.editorial-collection-grid .work-card h3 { margin: 16px 20px 10px; font-size: clamp(25px, 2vw, 36px) }
+.editorial-collection-grid .work-card :is(.work-byline,.tag-row,.rights-line),
+.editorial-collection-grid .work-card>p { margin-inline: 20px }
+.editorial-collection-grid .work-byline { font-size: 13px }
+.editorial-collection-grid .work-card>p { font: 14px/1.85 var(--serif); color: #c1bdb5; min-height: 0 }
+.editorial-collection-grid .tag { font-size: 11px }
+.editorial-collection-grid .rights-line { margin: 12px 20px 0 }
+.editorial-collection-grid .work-card .card-bottom {
+  margin: auto 0 0; padding: 18px 48px 12px 20px; gap: 10px; flex-wrap: wrap; justify-content: start; border: 0;
+}
+.editorial-collection-grid .card-bottom span { font-size: 10px; margin-right: auto }
+.editorial-collection-grid .card-bottom button { font-size: 10px; color: #e1c79f }
+.page-head h1 { font: 400 clamp(44px, 6vw, 84px)/1 var(--display); letter-spacing: -.01em }
+.page-head p { font: 15px/1.6 var(--sans); color: #c6bfb5 }
+.page-head { margin-bottom: 20px }
+.page-head .eyebrow,.eyebrow { font: 500 11px/1.4 var(--sans); letter-spacing: .16em }
+.notice { font: 13px/1.5 var(--sans); margin: 0 }
+.primary-btn,.subtle-btn,.edit-link,.text-btn,.back-link,.more-btn { font: 600 11px/1.4 var(--sans) }
+.work-detail .back-link + .back-link { margin-left: 24px }
+.detail-copy h1 { line-height: 1.18; overflow-wrap: anywhere }
+.detail-byline, .detail-copy .tag { font-size: 13px }
+.detail-copy > p { font-size: 16px }
+.toast { pointer-events: none }
+.footer, .sheet, .work-detail, .project-card { overflow-wrap: anywhere }
+
+@media(max-width: 1080px) {
+  :root { --edge: 4vw }
+  .masthead nav { gap: 18px }
+  .masthead { gap: 16px }
+  .masthead nav button { font-size: 13px }
+  .mast-actions { gap: 4px }
+  .mast-logo { font-size: 33px }
+  .editorial-collection-grid { gap: 18px }
+  .editorial-collection-grid .work-card:nth-child(n) { grid-column: span 6 }
+  .editorial-collection-grid .work-card:nth-child(5n+1) { grid-column: 1/-1 }
+  .work-card:nth-child(n) .shelf-art { height: clamp(220px, 31vw, 350px) }
+  .work-card:nth-child(5n+1) .shelf-art { height: clamp(300px, 40vw, 430px) }
+}
+@media(max-width: 920px) {
+  :root { --edge: 5vw; --mast: 70px }
+  .masthead { display: flex; justify-content: space-between }
+  .masthead nav { display: none }
+  .issue-art img { object-position: 54% center }
+  .issue-art::after { background: linear-gradient(180deg,#07030294,transparent 22%,transparent 60%,#070403c9),linear-gradient(90deg,#0c0706ad,transparent 77%) }
+  .issue-credit { font-size: 14px; gap: 10px }
+  .issue-strip button { width: 70px }
+  .issue-strip { gap: 9px }
+  .journal-rest .stats { grid-template-columns: repeat(3, 1fr) }
+  .content:not(.page-home) { padding: calc(var(--mast) + 18px) var(--edge) 55px }
+  .picks-grid { grid-template-columns: 1.1fr 1fr 1fr }
+  .pick-name svg { width: 17px }
+  .detail-spread { grid-template-columns: 1fr; gap: 24px }
+  .detail-art { width: 100%; max-height: none; min-height: 0; height: min(76vw, 430px) }
+}
+@media(max-width: 680px) {
+  :root { --edge: 5.5vw; --mast: 64px }
+  .mast-logo { font-size: 30px }
+  .mast-actions { gap: 2px }
+  .mast-actions .mast-menu { margin-left: 10px }
+  .mast-menu::before { left: -6px }
+  .issue { min-height: clamp(590px, 85svh, 825px); padding-bottom: 26px }
+  .issue-art img { height: 76%; object-position: 61% 45% }
+  .issue-art .art-zone { object-position: 70% center }
+  .issue-art .art-summer { object-position: 80% center }
+  .issue-art { background: #100e0d }
+  .issue-art::after {
+    background: linear-gradient(180deg, #080402a8, transparent 23%, #100e0d26 30%, #100e0d 76%),
+      linear-gradient(90deg,#0e0c0b66,transparent 86%);
+  }
+  .issue-body { align-content: end; padding: 155px 0 44px }
+  .issue-label { gap: 10px; font-size: 10px }
+  .issue-label::before { width: 25px }
+  .issue h1 { margin: 19px 0 23px; font-size: clamp(60px, min(18vw, 10svh), 88px); line-height: .92 }
+  .issue-credit { font-size: 13px; gap: 10px }
+  .issue-actions { margin-top: 24px; gap: 10px }
+  .read-story, .round-action { height: 44px }
+  .round-action { width: 44px }
+  .read-story { padding: 0 20px; gap: 15px }
+  .issue-foot { flex-direction: row-reverse }
+  .issue-controls { width: 100%; gap: 9px }
+  .issue-controls button { order: 1 }
+  .issue-controls span:first-of-type { margin-left: 0 }
+  .issue-controls span:last-child { margin-right: auto }
+  .issue-strip { display: none }
+  .picks-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 20px }
+  .picks-heading h2 { font-size: 38px }
+  .picks-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 25px 14px }
+  .pick:first-child { grid-column: 1/-1 }
+  .pick-photo { height: 42vw }
+  .pick:first-child .pick-photo { height: 51vw }
+  .pick-name { font-size: 25px; gap: 4px }
+  .pick-name svg { width: 16px; align-self: start }
+  .pick small { font-size: 9px; margin-top: 14px; letter-spacing: .12em }
+  .journal-rest .section { padding-top: 32px; margin-top: 32px }
+  .journal-rest .stats { margin: 32px 0 }
+  .journal-rest .theme-card { padding: 16px }
+  .journal-rest .theme-card i { display: none }
+  .journal-rest .stat { padding: 15px 5px }
+  .journal-rest .stat-label { font-size: 9px; letter-spacing: .08em }
+  .editorial-collection-grid { display: flex; flex-direction: column; gap: 26px }
+  .editorial-collection-grid .work-card:nth-child(n) .shelf-art { height: clamp(205px, 58vw, 345px) }
+  .editorial-collection-grid .work-card:nth-child(odd) .shelf-art { height: clamp(230px, 76vw, 380px) }
+  .sheet .index-panel h2 { font-size: 36px }
+  .story-reader > img { aspect-ratio: 1.6; object-position: 64% 50% }
+  .reader-body p { font-size: 16px }
+  .index-row { font-size: 15px; gap: 12px }
+  .connection-row { grid-template-columns: 1fr 16px 1fr 25px }
+  .connection-row .row-open { display: block }
+  .row-open { padding: 0 }
+  .project-bottom, .link-foot, .section-head, .desk-toolbar { flex-wrap: wrap; gap: 12px }
+  .scene-row { grid-template-columns: minmax(0,1fr) auto auto }
+  .scene-info { grid-row: 2; grid-column: 1/-1 }
+  .scene-row .more-btn { display: block }
+  .page-head { padding: 20px 0 }
+  .page-head h1 { font-size: min(13vw, 58px) }
+  .detail-section .section-head h2 { font-size: 23px }
+}
+@media(max-width: 680px) and (max-height: 760px) {
+  .issue-art .art-longing { height: 68%; object-position: 55% center; mask-image: linear-gradient(black 75%,transparent) }
+  .issue-body { padding-bottom: 32px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .issue-copy, .pick, .sheet[open] { animation: none }
+  .issue-art img { transition: none }
+}
