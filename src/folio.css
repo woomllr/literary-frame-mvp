@@ -10,3 +10,4 @@
 .issue-credit{font-size:clamp(18px,2vw,30px);color:white}
 .issue .read-story{background:#d9ff53;color:#182223;border-color:#d9ff53}
 @media(max-width:700px){.issue{min-height:94svh}.issue .cover-mast{font-size:10.8vw;padding-top:15px}.issue .issue-body{padding:30vh 0 20px}.issue h1{font-size:clamp(60px,16vw,100px)}.cover-film{object-position:58% center}}
+.folio-quote{padding:6% 8%;background:#222e35;color:#fffef3;border-left:12px solid #cefa43}.folio-quote blockquote{max-width:24ch;font:italic clamp(30px,5vw,76px)/1.12 var(--display)}.folio-quote small{color:#cefa43}.folio-quote a{font-size:14px}.folio button:active,.folio a:active{transform:scale(.97)}.folio button,.folio a{transition:transform 180ms cubic-bezier(.2,.8,.25,1)}@media(prefers-reduced-motion:reduce){.folio button,.folio a{transition:none}}

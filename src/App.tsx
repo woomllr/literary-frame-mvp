@@ -1,4 +1,4 @@
-import {Folio,records,speakTitle} from './Folio'
+import {Folio,records} from './Folio'
 import catalog from './catalog.json'
 import { dismissLayer, useFeedback, useMarker, useReveals, useScrollMotion, useWorkZoom } from './motion'
 import { useEffect, useRef, useState } from 'react'
@@ -89,7 +89,6 @@ function App(){
   return ()=>{alive=false}
  },[page,db.novels])
  const navigate: Navigate = (next, id) => {
-  if(next==='novels'&&id){const book=db.novels.find(n=>n.id===id);if(book)speakTitle(book.title)}
   zoom.clear()
   setPage(next)
   setQuery('')
@@ -157,9 +156,6 @@ function App(){
    <div className={`content page-${page}`} key={route}>
     {page==='home'&&<>
     <Journal {...journal} {...bookmarks} index={cover} setIndex={setCover}/>
-    <div className="journal-rest">
-    <section className="section"><div className="section-head"><div><h2>Begin with a theme</h2></div></div><div className="theme-grid">{[['等待','WAITING','A lifetime can pass in waiting.'],['孤独','SOLITUDE','The distance between a person and the world.'],['记忆','MEMORY','Moments that refuse to be kept.'],['时间','TIME','How time changes everything.']].map(([a,b,c])=><button className="theme-card" key={a} onClick={()=>{const title=({'孤独':'局外人','等待':'霍乱时期的爱情','记忆':'百年孤独','时间':'雪国'} as Record<string,string>)[a];navigate('novels',db.novels.find(n=>n.title===title)?.id)}}><span>{b}</span><strong>{a}</strong><small>{c}</small><i>↗</i></button>)}</div></section>
-    </div>
     </>}
     {page==='novels'&&<>{selectedWork?.type==='novel'&&db.novels.some(n=>n.id===selectedWork.id)?(()=>{const n=db.novels.find(x=>x.id===selectedWork.id)!;return <Folio key={n.id} work={n} back={backToShelf} visit={title=>{const book=db.novels.find(x=>x.title===title);if(book)navigate('novels',book.id)}}/>})():<><PageHead eyebrow="THE LITERARY ARCHIVE" title="LITERATURE" desc="A considered collection of books, passages, characters and recurring themes." action="ADD A BOOK" onAction={()=>open('novel')}/>
 {filter}
