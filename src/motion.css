@@ -1,0 +1,208 @@
+:root {
+  --settle: cubic-bezier(.18, .83, .22, 1);
+  --spring: cubic-bezier(.17, 1.48, .32, 1);
+  --press: .945;
+}
+html { scrollbar-gutter: stable; scroll-padding-top: calc(var(--mast) + 20px) }
+body:has(.modal-backdrop) { overflow: hidden }
+button, a, .lab-material-meta label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.app :is(button, a, .lab-material-meta label) {
+  transition: scale .44s var(--spring), transform .38s var(--settle),
+    background-color .24s, border-color .24s, color .22s, opacity .26s, box-shadow .32s;
+}
+.app :is(.round-action, .icon-btn, .mast-actions button, .row-open, .delete-corner) { --press: .87 }
+.app :is(.shelf-art, .index-row, .pick, .theme-card) { --press: .977 }
+.app [data-down]:not(:disabled) {
+  scale: var(--press);
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
+}
+.app :is(.round-action,.mast-actions button,.icon-btn)[data-down] { background-color: #fff3 }
+.mast-actions button, .icon-btn { border-radius: 50% }
+.masthead {
+  transition: height .48s var(--settle), background-color .32s, backdrop-filter .32s, box-shadow .36s;
+}
+.masthead.compact {
+  height: calc(var(--mast) - 12px);
+  background: #0e0e0ecf; backdrop-filter: saturate(140%) blur(22px);
+  -webkit-backdrop-filter: saturate(140%) blur(22px);
+  box-shadow: 0 6px 24px #0002;
+}
+.masthead .mast-logo { transform-origin: left center }
+.masthead.compact .mast-logo { transform: scale(.89) }
+.masthead nav, .picks-heading div, .desk-tabs { position: relative }
+.active-mark, .reading-progress {
+  display: block; pointer-events: none; position: absolute; bottom: -1px; left: 0;
+  height: 2px; background: var(--scarlet); transform-origin: left center;
+}
+.active-mark {
+  transition: width .48s var(--settle), transform .5s var(--settle);
+}
+.reading-progress { width: 100%; height: 1px; background: #e9c599a3; transform: scaleX(0) }
+.desk-tabs .active-mark { background: var(--amber) }
+.desk-tabs button.active { border-color: transparent }
+.masthead nav button::after, .picks-heading button::after {
+  background: #fff5; height: 1px; bottom: 0;
+}
+.lab-board-head { scroll-margin-top: 12px }
+.lab-material-meta label { padding-block: 7px; min-height: 32px }
+.lab-material-meta input { margin: 0; width: 16px; height: 16px; cursor: pointer }
+.lab-material-card:has(:checked) {
+  border-color: #c7a36c; background: #231f19; box-shadow: inset 3px 0 #c7a36c;
+}
+.lab-material-card:has(:checked) label { color: #ebcd9c }
+.lab-selection-numbers b { display: inline-block }
+.form-field:focus-within > span, .desk-writing-grid label:focus-within > span { color: var(--ivory) }
+.shelf-filter, .form-field > span, .desk-writing-grid label > span { transition: color .24s, border-color .24s }
+.app .desk-heading input:focus { box-shadow: 0 1px #b18d57 !important }
+.app .shelf-filter input:focus { box-shadow: none }
+.issue { touch-action: pan-y pinch-zoom; isolation: isolate; overflow: clip }
+.issue-art { pointer-events: none }
+.issue img { -webkit-user-drag: none; user-select: none }
+.sheet[data-closing], .modal[data-closing] { pointer-events: none }
+.sheet[data-closing]::backdrop { background: transparent; backdrop-filter: none }
+.modal-backdrop:has([data-closing]) { background: transparent; backdrop-filter: none }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cover scroll, pointer drift and drag compose on different layers. */
+  .issue-art {
+    transform: translateY(calc(var(--travel, 0) * 18%)) scale(calc(1 + var(--travel, 0) * .09));
+    transform-origin: 62% 45%;
+  }
+  .issue-body {
+    transform: translateY(calc(var(--travel, 0) * 7%));
+    opacity: clamp(0, calc(1.24 - var(--travel, 0) * 1.65), 1);
+  }
+  .issue-art img {
+    translate: calc(var(--pull, 0px) * .3) 0;
+    transition: opacity .6s ease, transform 1.15s var(--motion-slow),
+      translate .7s var(--settle), scale .7s var(--settle);
+  }
+  .issue-body > [aria-live] {
+    translate: var(--pull, 0px) 0;
+    opacity: calc(1 - var(--mix, 0) * .8);
+    transition: translate .52s var(--settle), opacity .32s;
+  }
+  .issue[data-dragging] { cursor: grabbing; user-select: none }
+  .issue[data-dragging] :is(.issue-art img, [aria-live]) { transition: none }
+  .issue[data-dragging] .issue-art img { scale: 1.04 }
+  .issue[data-dragging] .issue-art .is-current { opacity: calc(1 - var(--mix, 0) * .75) }
+  .issue[data-dragging] .issue-art [data-preview] { opacity: var(--mix, 0) }
+  .issue-label, .issue h1, .issue-credit, .issue-actions, .issue-foot {
+    animation: rise .7s var(--settle) backwards;
+  }
+  .issue h1 { animation-delay: 45ms }
+  .issue-credit { animation-delay: 105ms }
+  .issue-actions { animation-delay: 150ms }
+  .issue-foot { animation-delay: 200ms }
+  .issue-strip button[aria-pressed=true] img { animation: snap .42s var(--settle) }
+  .round-action[aria-pressed=true] svg, .lab-material-meta input:checked,
+  .lab-selection-numbers b { animation: pop .48s var(--settle) }
+  .desk-writing-grid, .desk-storyboard, .desk-preview, .index-panel,
+  .detail-section .detail-empty, .work-detail > .back-link { animation: rise .45s var(--settle) backwards }
+  .index-panel .index-row { animation: rise .34s var(--settle) backwards }
+  .index-panel .index-row:nth-child(2) { animation-delay: 30ms }
+  .index-panel .index-row:nth-child(3) { animation-delay: 60ms }
+  .index-panel .index-row:nth-child(n+4) { animation-delay: 90ms }
+  .sheet[open], .modal { animation: unfold .44s var(--settle) backwards }
+  .sheet[open]::backdrop, .modal-backdrop {
+    transition: background-color 165ms, backdrop-filter 165ms;
+    animation: dim .24s ease-out backwards;
+  }
+  .reader-body { animation: rise .55s .09s var(--settle) backwards }
+  [data-waiting]:not(:focus-within) { opacity: 0 }
+  .picks-grid[data-switch] .pick { animation: rise .48s var(--settle) backwards }
+  .picks-grid[data-switch] .pick:nth-child(2) { animation-delay: 50ms }
+  .picks-grid[data-switch] .pick:nth-child(3) { animation-delay: 100ms }
+  @keyframes rise {
+    from { opacity: 0; translate: 0 18px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  @keyframes pop {
+    0% { scale: .74 }
+    48% { scale: 1.17 }
+    100% { scale: 1 }
+  }
+  @keyframes snap { from { scale: .94 } to { scale: 1 } }
+  @keyframes unfold { from { opacity: 0; transform: translateY(24px) scale(.955) } }
+  @keyframes dim { from { background-color: transparent; backdrop-filter: none } }
+
+  /* Keep the masthead independent while the selected image changes size. */
+  :root[data-zooming] .masthead { view-transition-name: mast }
+  :root[data-zooming]::view-transition-group(poster) {
+    animation-duration: .54s; animation-timing-function: var(--settle); z-index: 2;
+  }
+  :root[data-zooming]::view-transition-group(mast) { z-index: 3 }
+  :root[data-zooming]::view-transition-old(root) { animation: fade-away .24s ease both }
+  :root[data-zooming]::view-transition-new(root) { animation: fade-in .32s .1s var(--settle) both }
+  :root[data-zooming]::view-transition-image-pair(poster) { overflow: hidden }
+  :root[data-zooming]::view-transition-old(poster),
+  :root[data-zooming]::view-transition-new(poster) {
+    width: 100%; height: 100%; object-fit: cover; animation-duration: .54s;
+  }
+  @keyframes fade-away { to { opacity: 0 } }
+  @keyframes fade-in { from { opacity: 0 } }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
+  .masthead nav button:not([aria-current]):hover::after,
+  .picks-heading button[aria-pressed=false]:hover::after { transform: scaleX(1) }
+  .mast-actions button:hover { background: #ffffff14 }
+  .issue[data-lit]:not([data-dragging]) .issue-art img {
+    scale: 1.026; translate: calc(var(--pointer-x) * -11px) calc(var(--pointer-y) * -7px);
+  }
+  .issue h1 { cursor: grab; user-select: none }
+  .issue[data-dragging] h1 { cursor: grabbing }
+  .app :is(.work-card,.theme-card,.quote-card,.link-card,.project-card,.lab-material-card) {
+    transition: transform .47s var(--settle), scale .44s var(--spring), border-color .3s, box-shadow .4s;
+  }
+  .app :is(.work-card,.theme-card,.quote-card,.link-card,.project-card,.lab-material-card):hover {
+    transform: translateY(-5px); box-shadow: 0 18px 38px #0005; border-color: #dbba886e;
+  }
+  :is(.pick-photo,.theme-card,.link-card,.project-card,.lab-material-card,.quote-card,.lab-selection) { position: relative }
+  :is(.pick-photo,.shelf-art,.detail-art,.theme-card,.link-card,.project-card,.lab-material-card,.quote-card,.lab-selection)::after,
+  .lab-console::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(360px circle at calc(50% + var(--pointer-x, 0) * 50%) calc(50% + var(--pointer-y, 0) * 50%),
+      #fff4d91c, transparent 85%);
+    opacity: 0; transition: opacity .35s;
+  }
+  .pick[data-lit] .pick-photo::after,
+  :is(.shelf-art,.detail-art,.theme-card,.link-card,.project-card,.lab-material-card,.quote-card,.lab-selection)[data-lit]::after,
+  .lab-console[data-lit]::before { opacity: 1 }
+  .pick-photo img, .shelf-art img, .detail-art img, .type-poster {
+    transition: transform .75s var(--motion-slow), translate .6s var(--settle);
+  }
+  .pick[data-lit] img, .shelf-art[data-lit] img, .detail-art[data-lit] img, [data-lit] > .type-poster {
+    transform: scale(1.065); translate: calc(var(--pointer-x) * -1.65%) calc(var(--pointer-y) * -1.65%);
+  }
+  .app .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 24px #b18d5726 }
+  .app :is(.back-link,.edit-link,.text-btn,.card-bottom button,.row-open,.more-btn,.subtle-btn):hover {
+    transform: translateX(3px); color: #ffe2af;
+  }
+  .app .back-link:hover { transform: translateX(-3px) }
+  .app .scene-row, .app .connection-row { transition: background-color .3s }
+  .app .scene-row:hover, .app .connection-row:hover { background-color: #ffffff08 }
+  .app .index-row svg:last-child { transition: transform .36s var(--settle) }
+  .app .index-row:hover svg:last-child { transform: translate(2px,-2px) }
+}
+
+@media (pointer:coarse) {
+  .app :is(.mast-actions button,.round-action,.row-open,.more-btn,.edit-link,.icon-btn,.back-link,
+    .card-bottom button,.quick-themes button,.desk-tabs button,.lab-material-meta label,.text-btn) {
+    min-height: 42px; min-width: 38px;
+  }
+  .app input:not([type=checkbox],.desk-title), .app textarea, .app select { font-size: max(16px, 1em) }
+  .editorial-collection-grid .work-card .card-bottom { padding-bottom: 8px }
+  .editorial-collection-grid .delete-corner { min-width: 38px; min-height: 38px; justify-content: center; align-items: center; margin: -48px 6px 10px 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .app [data-down]:not(:disabled) { scale: 1; opacity: .72 }
+  .issue-strip button:not([aria-pressed=true]) { opacity: .65 }
+}

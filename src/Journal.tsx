@@ -1,3 +1,4 @@
+import { dismissLayer, useCoverDrag, useMarker, zoomWork } from './motion'
 import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Download, Search, Upload, X } from 'lucide-react'
 import type { DB } from './App'
@@ -92,10 +93,11 @@ function Overlay({ label, close, children }: {label: string, close: () => void, 
     dialog.querySelector<HTMLInputElement>('input[type=search]')?.focus()
     return () => dialog.close()
   }, [])
-  return <dialog ref={ref} className="sheet" aria-label={label} onCancel={close}
-    onClick={e => { if (e.target === ref.current) close() }}>
+  const dismiss = () => dismissLayer(ref.current, close)
+  return <dialog ref={ref} className="sheet" aria-label={label} onCancel={e => { e.preventDefault(); dismiss() }}
+    onClick={e => { if (e.target === ref.current) dismiss() }}>
     <div className="sheet-inner">
-      <button className="round-action dismiss" aria-label="Close" onClick={close}><X size={19}/></button>
+      <button className="round-action dismiss" aria-label="Close" onClick={dismiss}><X size={19}/></button>
       {children}
     </div>
   </dialog>
@@ -163,15 +165,17 @@ export function Masthead({ page, db, go, read, onExport, onImport }: HeaderProps
     }
   }, [])
 
-  const nav = <nav aria-label="Main">{sections.map(([key, name]) =>
+  const marker = useMarker(page)
+  const nav = (tracked = false) => <nav aria-label="Main">{sections.map(([key, name]) =>
     <button key={key} onClick={() => visit(key)} aria-current={page === key ? 'page' : undefined}>{name}</button>
-  )}</nav>
+  )}{tracked && <i className="active-mark" ref={marker}/>}</nav>
   return <>
-    <header className={'masthead' + (page === 'home' && !scrolled ? ' over-cover' : '')}>
+    <header className={'masthead' + (page === 'home' && !scrolled ? ' over-cover' : '') + (scrolled ? ' compact' : '')}>
       <button className="mast-logo" onClick={() => visit('home')} aria-label="Literary Frame home">
         Literary Frame<span>.</span>
       </button>
-      {nav}
+      {nav(true)}
+      <i className="reading-progress" aria-hidden="true"/>
       <div className="mast-actions">
         <button aria-label="Search" title="Search (Ctrl / ⌘ K)" onClick={() => setPanel('search')}><Search/></button>
         <button aria-label="Saved stories" title="Saved stories" onClick={() => setPanel('saved')}><Bookmark/></button>
@@ -186,9 +190,9 @@ export function Masthead({ page, db, go, read, onExport, onImport }: HeaderProps
       e.target.value = ''
     }}/>
     {panel && <Overlay label={panel} close={close}>
-      <div className="index-panel">
+      <div className="index-panel" key={panel}>
         {panel === 'menu' && <>
-          <h2>Index</h2>{nav}
+          <h2>Index</h2>{nav()}
           <button className="index-row" onClick={() => setPanel('saved')}><Bookmark/>Saved stories ({saved.length})</button>
           <button className="index-row" onClick={onExport}><Download/>Export backup</button>
           <button className="index-row" onClick={() => upload.current?.click()}><Upload/>Import backup</button>
@@ -251,9 +255,11 @@ export function Journal({ db, go, read, index, setIndex, ...props }: JournalProp
   index: number, setIndex: Dispatch<SetStateAction<number>>
 }) {
   const [filter, setFilter] = useState('All')
-  const start = useRef<{x:number, y:number} | null>(null)
+  const switched = useRef(false)
+  const marker = useMarker(filter)
   const story = stories[index]
   const step = (dir: number) => setIndex(i => (i + dir + stories.length) % stories.length)
+  const drag = useCoverDrag(index, stories.length, step)
   const picks = (['texas', 'letter', 'tokyo', 'shore', 'city', 'river'] as const).filter(art =>
     (filter === 'All' || works[art][0] === (filter === 'Cinema' ? 'movies' : 'novels')) && lookup(db, art)
   ).slice(0, 3)
@@ -264,18 +270,7 @@ export function Journal({ db, go, read, index, setIndex, ...props }: JournalProp
         if (e.key === 'ArrowRight') step(1)
         if (e.key === 'ArrowLeft') step(-1)
       }}
-      onTouchStart={e => {
-        const touch = e.touches[0]
-        start.current = e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
-      }}
-      onTouchCancel={() => { start.current = null }}
-      onTouchEnd={e => {
-        if (!start.current) return
-        const dx = e.changedTouches[0].clientX - start.current.x
-        const dy = e.changedTouches[0].clientY - start.current.y
-        if (Math.abs(dx) > Math.max(Math.abs(dy) * 1.6, 50)) step(dx < 0 ? 1 : -1)
-        start.current = null
-      }}>
+      {...drag}>
       <div className={'issue-art issue-' + story.art}>
         {stories.map(s => <img key={s.art} src={image(s.art)} alt="" className={'art-' + s.art + (story === s ? ' is-current' : '')}/>)}
       </div>
@@ -311,14 +306,16 @@ export function Journal({ db, go, read, index, setIndex, ...props }: JournalProp
       <div className="picks-heading">
         <h2>Editor’s <em>Picks</em></h2>
         <div>{['All', 'Cinema', 'Literature'].map(name =>
-          <button key={name} aria-pressed={name === filter} onClick={() => setFilter(name)}>{name}</button>
-        )}</div>
+          <button key={name} aria-pressed={name === filter} onClick={() => { switched.current = true; setFilter(name) }}>{name}</button>
+        )}<i className="active-mark" ref={marker}/></div>
       </div>
-      <div className="picks-grid">
+      <div className="picks-grid" key={filter} data-switch={switched.current || undefined}>
         {picks.map(art => {
           const work = lookup(db, art)!
           const [page, , title] = works[art]
-          return <button key={art} className="pick" onClick={() => go(page, work.id)}>
+          return <button key={art} className="pick" onClick={e =>
+            zoomWork(e.currentTarget.querySelector('.pick-photo'), () => document.querySelector('.detail-art'), () => go(page, work.id))
+          }>
             <span className="pick-photo"><img src={image(art)} alt=""/></span>
             <small>{page === 'movies' ? 'Cinema' : 'Literature'} &nbsp; / &nbsp; {work.year}</small>
             <span className="pick-name">{title}<ArrowUpRight size={22} strokeWidth={1.5}/></span>

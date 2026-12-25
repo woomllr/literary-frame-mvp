@@ -39,15 +39,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); out
   content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
   background: var(--scarlet); transform: scaleX(0); transition: transform .35s var(--motion-slow);
 }
-.masthead nav button:is([aria-current],:hover)::after,
-.picks-heading button:is([aria-pressed=true],:hover)::after { transform: scaleX(1) }
+
 .mast-actions { justify-self: end; gap: 9px; margin-right: -9px }
 .mast-actions button { width: 38px; height: 42px; display: grid; place-items: center }
 .mast-actions svg { width: 21px; height: 21px; stroke-width: 1.65 }
 .mast-actions .mast-menu { position: relative; margin-left: 22px }
 .mast-menu::before { content: ""; position: absolute; left: -16px; height: 19px; width: 1px; background: #ffffff59 }
 .mast-menu svg { width: 24px; height: 24px }
-.mast-actions button:hover { transform: translateY(-2px); color: #ffa58f }
 
 /* Full-bleed cover with a stable type area and manually controlled cuts. */
 .issue {
@@ -76,8 +74,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); out
 .issue-label { display: flex; align-items: center; gap: 15px }
 .issue-label::before { content: ""; width: 38px; height: 2px; background: var(--scarlet); flex-shrink: 0 }
 .issue-label span { color: #d5ccbf9c; font-weight: 400 }
-.issue-copy { animation: ink-in .65s var(--motion-slow) both }
-@keyframes ink-in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
 .issue h1 {
   margin: clamp(22px, 3.4vh, 35px) 0 clamp(22px, 3.5vh, 38px) -.026em;
   font: 400 clamp(88px, min(9.25vw, 14.9svh), 176px)/.89 var(--display);
@@ -93,16 +89,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); out
 }
 .read-story { background: var(--ivory); color: #151515; font-weight: 600; font-size: 14px; padding: 0 24px; gap: 18px }
 .read-story svg, .round-action svg, .pick-name svg { transition: transform .38s var(--motion-slow) }
-.read-story:hover svg, .pick:hover svg { transform: translate(3px,-3px) }
-.read-story:hover { background: #fff; transform: translateY(-2px) }
 .round-action { width: 48px; border: 1px solid #fff7; background: #12100f1c; flex-shrink: 0 }
-.round-action:hover, .round-action[aria-pressed=true] { background: var(--ivory); color: #141414; border-color: var(--ivory) }
+.round-action[aria-pressed=true] { background: var(--ivory); color: #141414; border-color: var(--ivory) }
 .issue-foot, .issue-controls, .issue-strip { display: flex; align-items: center }
 .issue-foot { justify-content: space-between }
 .issue-controls { gap: 10px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums }
 .issue-controls button { width: 42px; height: 42px }
-.issue-controls button:hover svg { transform: translateX(-2px) }
-.issue-controls button + button:hover svg { transform: translateX(2px) }
 .issue-controls span:first-of-type { margin-left: 18px }
 .issue-controls span:last-child { opacity: .65 }
 .issue-track { width: clamp(80px, 8vw, 145px); height: 2px; background: #ffffff47; margin: 0 3px }
@@ -110,11 +102,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); out
 .issue-strip { gap: 12px }
 .issue-strip button {
   width: clamp(80px, 7.5vw, 136px); aspect-ratio: 1.75;
-  opacity: .64; transition: opacity .4s, transform .35s;
+  opacity: .64;
 }
 .issue-strip img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 69% center }
 .issue-strip button[aria-pressed=true] { outline: 1.5px solid var(--ivory); outline-offset: 3px; opacity: 1 }
-.issue-strip button:hover { opacity: 1; transform: translateY(-3px) }
 
 /* The images share a baseline but have different widths. */
 .picks, .journal-rest { padding: 0 var(--edge) }
@@ -127,10 +118,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); out
 .picks-heading button { position: relative; padding: 9px 0; font-size: 14px; color: #aaa7a4 }
 .picks-heading button:is([aria-pressed=true],:hover) { color: var(--ivory) }
 .picks-grid { display: grid; grid-template-columns: 1.45fr .86fr 1fr; gap: clamp(18px, 1.8vw, 32px) }
-.pick { text-align: left; min-width: 0; align-self: start; animation: ink-in .5s var(--motion-slow) both }
+.pick { text-align: left; min-width: 0; align-self: start }
 .pick-photo { display: block; height: clamp(190px, 21vw, 380px); overflow: hidden }
 .pick img { width: 100%; height: 100%; object-fit: cover; transition: transform .95s var(--motion-slow) }
-.pick:hover img { transform: scale(1.06) }
 .pick small { display: block; color: #b5afaa; font-size: 10px; margin: 21px 0 9px }
 .pick-name { display: flex; align-items: center; justify-content: space-between; gap: 14px; font: 400 clamp(27px, 2.65vw, 48px)/1.07 var(--display) }
 .pick-name svg { flex-shrink: 0 }
@@ -153,7 +143,7 @@ body:has(.sheet[open]) { overflow: hidden }
   padding: 0; width: min(700px, 92vw); max-height: 90svh; overscroll-behavior: contain;
   scrollbar-color: #78756e transparent; scrollbar-width: thin;
 }
-.sheet[open] { animation: ink-in .32s var(--motion-slow) both }
+
 .sheet::backdrop { background: #070707be; backdrop-filter: blur(10px) }
 .sheet-inner { position: relative }
 .sheet .dismiss {
@@ -216,7 +206,6 @@ body:has(.sheet[open]) { overflow: hidden }
 .shelf-art img, .detail-art img.work-art, .detail-art img.edition-cover {
   display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .95s var(--motion-slow);
 }
-.shelf-art:hover img { transform: scale(1.045) }
 .shelf-art img.edition-cover, .detail-art img.edition-cover { object-fit: contain }
 .shelf-art .art-longing, .detail-art img.art-longing, .shelf-art .art-zone, .detail-art img.art-zone { object-position: 70% center }
 .detail-art { display: block; position: relative }
@@ -369,6 +358,17 @@ body:has(.sheet[open]) { overflow: hidden }
   .issue-body { padding-bottom: 32px }
 }
 @media(prefers-reduced-motion:reduce) {
-  .issue-copy, .pick, .sheet[open] { animation: none }
   .issue-art img { transition: none }
+}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .mast-actions button:hover { transform: translateY(-2px); color: #ffa58f }
+  .read-story:hover svg, .pick:hover svg { transform: translate(3px,-3px) }
+  .read-story:hover { background: #fff; transform: translateY(-2px) }
+  .issue-controls button:hover svg { transform: translateX(-2px) }
+  .issue-controls button + button:hover svg { transform: translateX(2px) }
+  .issue-strip button:hover { opacity: 1; transform: translateY(-3px) }
+  .pick:hover img { transform: scale(1.06) }
+  .shelf-art:hover img { transform: scale(1.045) }
+  .round-action:hover { background: var(--ivory); color: #141414; border-color: var(--ivory) }
 }
